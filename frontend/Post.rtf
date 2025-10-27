@@ -1,0 +1,18 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue-Bold;\f1\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\sa327\partightenfactor0
+
+\f0\b\fs32\fsmilli16380 \cf0 \expnd0\expndtw0\kerning0
+Post-Mortem Summary\
+\pard\pardeftab720\sa280\partightenfactor0
+
+\f1\b0\fs28 \cf0 Throughout this project, I struggled with time management and balancing progress between the frontend and backend. I spent too much time on tutorials and setup rather than building and testing iteratively, which caused delays and prevented me from catching issues early.\
+While building the backend, I created all DTOs, entities, repositories, controllers, mappers\'97essentially every class outlined in the project requirements\'97before testing anything. In hindsight, I\'92m not sure why that was my thought process. Instead of developing and verifying one component at a time, I tried to complete the entire structure up front, which made it difficult to identify where things were breaking later, in which then led me to restart certain portions of the project.\
+When I integrated Google OIDC authentication, the backend failed to start entirely. I initially misunderstood how Spring Boot behaves on startup, assuming it would continue running while skipping over broken components, similar to how React handles partial frontend errors. Instead, Spring refuses to launch until every dependency and configuration issue is resolved, which left me troubleshooting a large number of problems all at once.\
+This experience taught me the importance of testing in small increments, validating each layer before moving forward, and reaching out for help sooner rather than trying to solve everything alone. In future projects, I plan to apply more disciplined iteration, better time management, and clearer debugging practices to ensure smoother development.\
+\pard\pardeftab720\partightenfactor0
+\cf0 \'a0}

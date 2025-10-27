@@ -6,6 +6,7 @@ import ClaimDetail from "./pages/ClaimDetail";
 import Claimslist from "./pages/ClaimsList";
 import Dashboard from "./pages/Dashboard";
 import LoginPanel from "./pages/LoginPanel";
+import ClaimsList from "./pages/ClaimsList";
 
 export default function App() {
   return (
@@ -19,6 +20,16 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
+        </Route>
+
+        <Route element={<MainLayout />}>
+          <Route index element={<Navigate to="/claimslist" replace />} />
+          <Route path="/claimslist" element={<ClaimsList />} />
+        </Route>
+
+        <Route element={<MainLayout />}>
+          <Route index element={<Navigate to="/claimdetail" replace />} />
+          <Route path="/claimdetail" element={<ClaimDetail />} />
         </Route>
       </Routes>
     </BrowserRouter>

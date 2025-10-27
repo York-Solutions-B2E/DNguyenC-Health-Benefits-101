@@ -18,20 +18,39 @@ export default function Dashboard() {
   }, []);
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold">Welcome, {user.name || "User"}!</h1>
-      {/* Optional line below: remove if you don't want email */}
-      <p className="text-gray-500 mt-2">{user.email}</p>
-
-      <div>
-        <button
-          onClick={() => {
-            window.location.href = "${API_BASE}/logout";
-          }}
-        >
-          Log Out
-        </button>
+    <div className="flex-col justify-center gap-6">
+      <div className="flex justify-center gap-6">
+        <div>
+          <h1 className="text-[25px] font-bold">Dashboard</h1>
+        </div>
+        <div className="p-6">
+          <h1 className="text-[25px] font-bold">
+            Welcome, {user.name || "User"}!
+          </h1>
+        </div>
+        <div>
+          <button
+            className="bg-black text-white py-2"
+            onClick={() => {
+              window.location.href = "${API_BASE}/logout";
+            }}
+          >
+            Log Out
+          </button>
+        </div>
       </div>
+      <div className="flex justify-center gap-6">
+        <div>
+          <h1 className="text-[25px] font-bold">active plan here</h1>
+        </div>
+        <div className="p-6">
+          <h1 className="text-[25px] font-bold">Accumulators here</h1>
+        </div>
+        <div>
+          <h1 className="text-[25px]">Recent claims here</h1>
+        </div>
+      </div>
+      <h1 className="text-[25px]">View all claims here</h1>
     </div>
   );
 }
